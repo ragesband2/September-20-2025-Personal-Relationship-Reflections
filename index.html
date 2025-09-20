@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Content Tables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        th:hover {
+            background-color: #45a049;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            animation: zoomIn 0.3s ease;
+        }
+        
+        @keyframes zoomIn {
+            from {transform: scale(0);}
+            to {transform: scale(1);}
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .color-transition {
+            transition: filter 2s ease-in-out, box-shadow 2s ease-in-out;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+        }
+        
+        .voice-button {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            background-color: #1976D2;
+        }
+        
+        .content-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Relationship Content Table -->
+        <div class="content-section">
+            <h2 class="section-title">Personal Relationship Reflections</h2>
+            <div class="table-container">
+                <table id="relationshipTable">
+                    <thead>
+                        <tr>
+                            <th onclick="toggleColor(this)">Letter</th>
+                            <th onclick="toggleColor(this)">Content</th>
+                            <th onclick="toggleColor(this)">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A</td>
+                            <td>Rason kung bakit ayoko na maging loyal sa 1 is to 1 una 9 years heartbreak first monogamy first letter of the alphabet letter a kasi sya lang wala ng iba pa dahil bipolar pangalawang ex ko bisexual..</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Z</td>
+                            <td>Ngayon ayoko sa isang babae kapag patay na may third party na dapat yan. Ngayon sa z-axis hindi nagwork angeline to zaira ang huling pag-ibig letter z ayoko na talaga wag ka stick to one mambababe nalang ako…</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Polygamy</td>
+                            <td>kung kasal ang pag-uusapan wag nalang kaka divorce ko lang sa una pangalawa annulment yung pangatlo is third party love triangle at polygamy… sa break up ayoko nyan matuto ka magtake ng risk kung mahal ako nyan hindi sya makikipagbreak kasi ang break kasalanan yan kasi may bago na darating sa ex natin.</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Single Life</td>
+                            <td>Matuto ka mangalahati at matuto ka mangalunya. Masakit ang rejection kaya yung a-z lahatin mo na sa ere!!!!! No marriage since birth tayo maraming isla basta single sila safe ligawan na sila. Para walang break na ex na may third party… polygamy nalang kami!!!!!</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Crime News Table -->
+        <div class="content-section">
+            <h2 class="section-title">Crime News Report</h2>
+            <div class="table-container">
+                <table id="crimeTable">
+                    <thead>
+                        <tr>
+                            <th onclick="toggleColor(this)">Detail</th>
+                            <th onclick="toggleColor(this)">Information</th>
+                            <th onclick="toggleColor(this)">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Victims</td>
+                            <td>Carol Suizo (51) at Angel Suizo (14)</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Location</td>
+                            <td>Champaca Street, Sampaguita Village, Brgy. 175, Caloocan City</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Discovery Time</td>
+                            <td>Alas-11 ng umaga ng kaanak na si Aikee Nario</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                        <tr>
+                            <td>Suspect</td>
+                            <td>Ryan Vitanzos (huling bumisita bago matagpuan ang mga katawan)</td>
+                            <td><button class="voice-button" onclick="speakText(this)">Listen</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Color transition function
+        function toggleColor(element) {
+            element.classList.add('color-transition');
+            
+            // Alternate between different colors
+            const currentColor = window.getComputedStyle(element).backgroundColor;
+            if (currentColor === 'rgb(76, 175, 80)' || currentColor === 'rgba(76, 175, 80, 0.8)') {
+                element.style.backgroundColor = '#FF5722'; // Red-orange
+                element.style.boxShadow = '0 0 15px #FF5722';
+            } else if (currentColor === 'rgb(255, 87, 34)' || currentColor === 'rgba(255, 87, 34, 0.8)') {
+                element.style.backgroundColor = '#2196F3'; // Blue
+                element.style.boxShadow = '0 0 15px #2196F3';
+            } else {
+                element.style.backgroundColor = '#4CAF50'; // Green
+                element.style.boxShadow = '0 0 15px #4CAF50';
+            }
+            
+            setTimeout(() => {
+                element.classList.remove('color-transition');
+            }, 2000);
+        }
+
+        // Image modal functions
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+
+        // Function to open modal with image
+        function openModal(imageSrc) {
+            modal.style.display = 'flex';
+            modalImg.src = imageSrc;
+            applyColorEffects(modalImg);
+        }
+
+        // Close modal when clicking on X
+        document.querySelector('.close').onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // Apply color effects to elements
+        function applyColorEffects(element) {
+            setInterval(() => {
+                const hue = Math.floor(Math.random() * 360);
+                element.style.filter = `hue-rotate(${hue}deg) saturate(1.5)`;
+                element.classList.toggle('glow-effect');
+            }, 2000);
+        }
+
+        // Simulated text-to-speech function
+        function speakText(button) {
+            const row = button.closest('tr');
+            const text = row.cells[1].textContent;
+            
+            // Create speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fil-PH';
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            
+            // Speak the text
+            speechSynthesis.speak(utterance);
+            
+            // Apply color effects during speech
+            const cells = row.querySelectorAll('td, th');
+            cells.forEach(cell => {
+                cell.classList.add('color-transition');
+                applyColorEffects(cell);
+            });
+        }
+
+        // Add click event listeners to table rows for image display
+        document.querySelectorAll('#relationshipTable tbody tr').forEach((row, index) => {
+            row.addEventListener('click', () => {
+                const images = [
+                    'https://picsum.photos/seed/relationship1/600/400.jpg',
+                    'https://picsum.photos/seed/relationship2/600/400.jpg',
+                    'https://picsum.photos/seed/polygamy/600/400.jpg',
+                    'https://picsum.photos/seed/singlelife/600/400.jpg'
+                ];
+                openModal(images[index]);
+            });
+        });
+
+        document.querySelectorAll('#crimeTable tbody tr').forEach((row, index) => {
+            row.addEventListener('click', () => {
+                const images = [
+                    'https://picsum.photos/seed/victims/600/400.jpg',
+                    'https://picsum.photos/seed/location/600/400.jpg',
+                    'https://picsum.photos/seed/discovery/600/400.jpg',
+                    'https://picsum.photos/seed/suspect/600/400.jpg'
+                ];
+                openModal(images[index]);
+            });
+        });
+
+        // Initialize color effects on page load
+        window.onload = function() {
+            document.querySelectorAll('th').forEach(th => {
+                applyColorEffects(th);
+            });
+        };
+    </script>
+</body>
+</html>
